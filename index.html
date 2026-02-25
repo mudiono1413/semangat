@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Semangat Bekerja Team E-Form</title>
+
+  <!-- SEO & Share Preview -->
+  <title>Semangat Team E-Form 🚀</title>
+  <meta name="description" content="Semangat terus Team E-Form! Hari ini harus produktif, solid, dan luar biasa! 🔥">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="🚀 Semangat Team E-Form">
+  <meta property="og:description" content="Hari ini harus produktif, solid, dan luar biasa! 🔥">
+  <meta property="og:url" content="https://mudiono1413.github.io/semangat/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🚀 Semangat Team E-Form">
+  <meta name="twitter:description" content="Hari ini harus produktif, solid, dan luar biasa! 🔥">
 
   <style>
     * {
@@ -35,6 +49,7 @@
       text-align: center;
       z-index: 2;
       animation: fadeIn 2s ease forwards;
+      padding: 20px;
     }
 
     h1 {
@@ -92,26 +107,20 @@
       }
     }
 
-    /* Responsive */
     @media (max-width: 768px) {
-      h1 {
-        font-size: 2rem;
-      }
-      p {
-        font-size: 1rem;
-      }
+      h1 { font-size: 2rem; }
+      p { font-size: 1rem; }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h1>🎉 Semangat Bekerja Team E-Form 🎉</h1>
-    <p>Semoga hari ini penuh semangat dan hasilnya meriah sekali!</p>
+    <h1>🚀 Semangat Team E-Form 🚀</h1>
+    <p>Semoga hari ini penuh semangat dan hasilnya meriah sekali! 🔥</p>
   </div>
 
   <script>
-    // Floating particles generator
     function createParticle() {
       const particle = document.createElement("div");
       particle.classList.add("particle");
@@ -127,13 +136,12 @@
 
     setInterval(createParticle, 200);
 
-    // Simple Confetti Effect
     function confetti() {
       const conf = document.createElement("div");
       conf.style.position = "absolute";
       conf.style.width = "8px";
       conf.style.height = "8px";
-      conf.style.backgroundColor = 
+      conf.style.backgroundColor =
         ["#facc15", "#f87171", "#34d399", "#60a5fa", "#c084fc"]
         [Math.floor(Math.random() * 5)];
       conf.style.left = Math.random() * window.innerWidth + "px";
