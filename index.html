@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semangat Bekerja Team E-Form</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(-45deg, #0f172a, #1e3a8a, #2563eb, #0ea5e9);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      color: white;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      animation: glow 2s ease-in-out infinite alternate,
+                 slideDown 1.5s ease;
+    }
+
+    p {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      animation: slideUp 1.5s ease;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #60a5fa; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #3b82f6; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎉 Semangat Bekerja Team E-Form 🎉</h1>
+    <p>Semoga hari ini penuh semangat dan hasilnya meriah sekali!</p>
+  </div>
+
+  <script>
+    // Floating particles generator
+    function createParticle() {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.style.left = Math.random() * window.innerWidth + "px";
+      particle.style.animationDuration = (3 + Math.random() * 5) + "s";
+      particle.style.width = particle.style.height = (3 + Math.random() * 6) + "px";
+      document.body.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 8000);
+    }
+
+    setInterval(createParticle, 200);
+
+    // Simple Confetti Effect
+    function confetti() {
+      const conf = document.createElement("div");
+      conf.style.position = "absolute";
+      conf.style.width = "8px";
+      conf.style.height = "8px";
+      conf.style.backgroundColor = 
+        ["#facc15", "#f87171", "#34d399", "#60a5fa", "#c084fc"]
+        [Math.floor(Math.random() * 5)];
+      conf.style.left = Math.random() * window.innerWidth + "px";
+      conf.style.top = "-10px";
+      conf.style.opacity = 0.8;
+      conf.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+      conf.style.animation = "fall 4s linear forwards";
+      document.body.appendChild(conf);
+
+      setTimeout(() => {
+        conf.remove();
+      }, 4000);
+    }
+
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    setInterval(confetti, 150);
+  </script>
+
+</body>
+</html>
